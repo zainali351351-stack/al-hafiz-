@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    background: #f0f4f8;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+  }
+
+  .glass-dark {
+    background: rgba(10, 25, 60, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .glass-yellow {
+    background: rgba(253, 196, 0, 0.15);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(253, 196, 0, 0.3);
+  }
+
+  .solar-gradient {
+    background: linear-gradient(135deg, #FDC400 0%, #FF9500 100%);
+  }
+
+  .blue-gradient {
+    background: linear-gradient(135deg, #0A193C 0%, #0D3B82 100%);
+  }
+
+  .card-shadow {
+    box-shadow: 0 8px 32px rgba(13, 59, 130, 0.12), 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .card-shadow-yellow {
+    box-shadow: 0 8px 32px rgba(253, 196, 0, 0.25), 0 2px 8px rgba(253, 196, 0, 0.1);
+  }
+
+  .phone-shadow {
+    box-shadow: 0 40px 80px rgba(10, 25, 60, 0.35), 0 15px 40px rgba(10, 25, 60, 0.2), inset 0 1px 0 rgba(255,255,255,0.15);
+  }
+
+  .text-solar {
+    color: #FDC400;
+  }
+
+  .bg-solar {
+    background-color: #FDC400;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Animations */
+@keyframes pulse-solar {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.05); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes energy-flow {
+  0% { stroke-dashoffset: 100; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-pulse-solar {
+  animation: pulse-solar 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
